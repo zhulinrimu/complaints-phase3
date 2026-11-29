@@ -1,0 +1,15 @@
+# Raw data — 1.4 GB ZIP with unredacted narratives
+complaints.csv.zip
+data/derived/
+*.csv.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS
+*.docx
+~$*
+.DS_Store

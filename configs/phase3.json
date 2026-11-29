@@ -1,0 +1,41 @@
+{
+  "seed": 20261107,
+  "reservoir_k": 40000,
+  "eligibility": "non-empty narrative AND non-empty Issue AND parseable Date received",
+  "narrative_truncate_chars": 2500,
+  "split": {
+    "type": "temporal_by_Date_received, whole calendar days kept in one fold",
+    "ratio": "70/15/15",
+    "train_n": 28019,
+    "val_n": 6044,
+    "test_n": 5937
+  },
+  "label_merge": {
+    "threshold": 20,
+    "low_support_train_classes_merged": 73,
+    "merged_label": "__OTHER__",
+    "final_label_domain": 72,
+    "test_observed_final_labels": 55
+  },
+  "representations": {
+    "bow_dims": 13334,
+    "word_tfidf_1_2gram_dims": 100000,
+    "char_tfidf_char_wb_2_5gram_dims": 64686,
+    "joint_dims": 164686
+  },
+  "models": {
+    "M1": {"type": "LogisticRegression OvR", "C_grid": [0.5, 2, 8], "C_selected": 8, "class_weight": "balanced", "val_macro_f1": 0.2352},
+    "M2": {"type": "LinearSVC word+char", "C_grid": [0.1, 1, 5], "C_selected": 1, "val_macro_f1": 0.2194},
+    "M3": {"type": "SVD+ExtraTrees", "svd_dims": 128, "n_estimators": 200, "max_features": "sqrt", "class_weight": "balanced_subsample"}
+  },
+  "bootstrap": {"replicates": 500, "seed": 20261107, "ci": "percentile 95%"},
+  "environment": {
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "peak_rss_mb": 6265
+  }
+}
